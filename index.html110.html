@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 3 — Module 4, Unit 8b & Fun at school: Come to my playroom! & Tell me a story! (стр. 66–67)</title>
+<style>
+  :root {
+    --primary: #00a896;
+    --secondary: #028090;
+    --accent: #ff6b35;
+    --gold: #ffb703;
+    --green: #2ec4b6;
+    --blue: #0077b6;
+    --card: #ffffff;
+    --text: #1b263b;
+  }
+
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #00b4d8 0%, #0077b6 35%, #2ec4b6 70%, #ff9f1c 100%);
+    background-size: 200% 200%;
+    animation: bgShift 14s ease infinite;
+    color: var(--text);
+    padding: 14px;
+  }
+
+  @keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .container {
+    max-width: 1060px;
+    margin: 0 auto;
+  }
+
+  header {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 24px;
+    padding: 16px 22px;
+    box-shadow: 0 12px 30px rgba(0, 50, 80, 0.22);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    border: 4px solid #ffb703;
+  }
+
+  .title-block h1 {
+    margin: 0;
+    font-size: 1.55rem;
+    background: linear-gradient(90deg, #0077b6, #00a896, #ff6b35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .title-block p {
+    margin: 4px 0 0;
+    font-size: 0.92rem;
+    color: #415a77;
+    font-weight: 700;
+  }
+
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .star-badge {
+    background: linear-gradient(135deg, #ffd166, #ff9f1c);
+    color: #5c3300;
+    padding: 9px 16px;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 12px rgba(255, 159, 28, 0.45);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 15px;
+    padding: 9px 14px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.18); }
+  .btn:active { transform: translateY(0); }
+
+  .btn-music { background: #0077b6; color: white; }
+  .btn-music.playing { background: #00a896; }
+  .btn-cheat { background: #ff6b35; color: white; }
+  .btn-gift { background: #ffb703; color: #3d2200; }
+  .btn-cert { background: #023e8a; color: white; }
+  .btn-bonus { background: #2ec4b6; color: #00352c; }
+  .btn-home { background: #415a77; color: white; }
+  .btn-speak { background: #90e0ef; color: #03045e; padding: 6px 12px; border-radius: 12px; font-size: 0.88rem; }
+
+  .progress-wrap {
+    background: rgba(255,255,255,0.45);
+    border-radius: 20px;
+    height: 18px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.85);
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff6b35, #ffb703, #2ec4b6, #0077b6);
+    transition: width 0.5s ease;
+  }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .game-card {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 10px 25px rgba(0, 40, 70, 0.16);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-bottom: 6px solid var(--blue);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .game-card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(0, 40, 70, 0.24); }
+  .game-card.completed { border-bottom-color: var(--primary); }
+
+  .game-num {
+    display: inline-block;
+    background: #caf0f8;
+    color: #03045e;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    width: fit-content;
+  }
+  .game-card.completed .game-num { background: #cbf3f0; color: #004b40; }
+
+  .game-icon { font-size: 2.5rem; margin-bottom: 6px; }
+  .game-card h3 { margin: 0 0 6px; font-size: 1.12rem; color: #1b263b; }
+  .game-card p { margin: 0 0 12px; font-size: 0.88rem; color: #415a77; }
+
+  .game-stars {
+    font-weight: 800;
+    color: #ff6b35;
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .screen {
+    display: none;
+    background: white;
+    border-radius: 26px;
+    padding: 24px;
+    box-shadow: 0 15px 35px rgba(0, 40, 70, 0.22);
+    animation: fadeIn 0.3s ease;
+  }
+  .screen.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .screen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 2px dashed #ade8f4;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+
+  .video-stage {
+    background: linear-gradient(135deg, #023e8a 0%, #0077b6 50%, #00a896 100%);
+    color: white;
+    border-radius: 20px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 18px;
+    border: 4px solid #ffb703;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 0 25px rgba(0,0,0,0.28);
+  }
+
+  .video-badge {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    background: #ff6b35;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    animation: pulseRec 1.5s infinite;
+  }
+
+  @keyframes pulseRec {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .anim-actor {
+    font-size: 4.2rem;
+    display: inline-block;
+    animation: bounceActor 2.2s ease-in-out infinite;
+    margin: 6px 0;
+  }
+
+  @keyframes bounceActor {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.08); }
+  }
+
+  .subtitle-bar {
+    background: rgba(3, 4, 94, 0.65);
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-top: 8px;
+    display: inline-block;
+    max-width: 95%;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .option-btn {
+    background: #ffffff;
+    border: 3px solid #caf0f8;
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: #1b263b;
+  }
+
+  .option-btn:hover { border-color: var(--blue); background: #f0f9ff; }
+  .option-btn.correct { background: #2ec4b6 !important; border-color: #008073 !important; color: #002b24; }
+  .option-btn.wrong { background: #ff6b35 !important; border-color: #d94e1f !important; color: white; }
+
+  .feedback-msg {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 800;
+    min-height: 32px;
+    margin: 14px 0;
+  }
+
+  .word-bank, .answer-zone {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    min-height: 52px;
+    padding: 12px;
+    border-radius: 16px;
+    margin: 10px 0;
+  }
+  .answer-zone { background: #e0fbfc; border: 2px dashed #00a896; }
+  .word-bank { background: #f0f4f8; }
+
+  .chip {
+    background: #0077b6;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    font-size: 1.05rem;
+  }
+  .chip.used { opacity: 0.35; pointer-events: none; }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 4, 94, 0.65);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal-box {
+    background: white;
+    border-radius: 26px;
+    max-width: 780px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 30, 60, 0.35);
+  }
+
+  .close-modal {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: #ff6b35;
+    color: white;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  table.cheat-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 18px;
+  }
+  table.cheat-table th, table.cheat-table td {
+    border: 2px solid #caf0f8;
+    padding: 9px;
+    text-align: left;
+  }
+  table.cheat-table th { background: #0077b6; color: white; }
+  table.cheat-table tr:nth-child(even) { background: #f0f9ff; }
+
+  .gifts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+  }
+  .gift-item {
+    border: 3px solid #ffb703;
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    background: #fffdf5;
+  }
+  .gift-item.locked { filter: grayscale(1); opacity: 0.6; }
+
+  .theater-stage {
+    background: linear-gradient(180deg, #03045e 0%, #0077b6 100%);
+    color: white;
+    border: 5px solid #ffb703;
+    border-radius: 22px;
+    padding: 22px;
+    text-align: center;
+    margin: 14px 0;
+  }
+
+  .certificate {
+    border: 10px double #ffb703;
+    background: linear-gradient(135deg, #fffdf7 0%, #e0fbfc 100%);
+    padding: 28px;
+    border-radius: 20px;
+    text-align: center;
+  }
+  .certificate h2 { color: #0077b6; font-size: 1.95rem; margin: 10px 0; }
+  .cert-name-input {
+    font-size: 1.35rem;
+    font-weight: 800;
+    text-align: center;
+    border: none;
+    border-bottom: 3px solid #00a896;
+    background: transparent;
+    padding: 6px 12px;
+    color: #1b263b;
+    margin: 10px 0;
+    width: 80%;
+    max-width: 360px;
+  }
+
+  @media print {
+    body * { visibility: hidden; }
+    #certPrintArea, #certPrintArea * { visibility: visible; }
+    #certPrintArea { position: fixed; left: 0; top: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="title-block">
+      <h1>🎬 Spotlight 3 • Unit 8b & Fun at school! (стр. 66–67)</h1>
+      <p>Come to my playroom! • Tell me a story! • 10 интерактивных видео-игр</p>
+    </div>
+    <div class="stats-bar">
+      <div class="star-badge">⭐ <span id="totalStars">0</span> / 300</div>
+      <button class="btn btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Музыка: Выкл</button>
+      <button class="btn btn-cheat" onclick="openModal('cheatModal')">📖 Шпаргалка</button>
+      <button class="btn btn-gift" onclick="openModal('giftModal')">🎁 Подарки</button>
+      <button class="btn btn-bonus" onclick="openBonus()">🎭 Мульт-песня + Сказка</button>
+      <button class="btn btn-cert" onclick="openCert()">🏆 Сертификат</button>
+    </div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progressBar"></div>
+  </div>
+
+  <!-- MENU SCREEN -->
+  <div id="menuScreen" class="games-grid"></div>
+
+  <!-- ACTIVE VIDEO-GAME SCREEN -->
+  <div id="gameScreen" class="screen">
+    <div class="screen-header">
+      <div>
+        <h2 id="activeGameTitle" style="margin:0;">Ролик</h2>
+        <span id="activeGameSub" style="color:#415a77; font-size:0.9rem;"></span>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="font-weight:800; color:#0077b6;">Кадр <span id="qStep">1</span>/<span id="qTotal">5</span></span>
+        <button class="btn btn-home" onclick="goHome()">🏠 К роликам</button>
+      </div>
+    </div>
+    <div id="gameBody"></div>
+    <div class="feedback-msg" id="feedbackMsg"></div>
+  </div>
+
+  <!-- BONUS SCREEN: ANIMATED SONG & FAIRY TALE CREATOR -->
+  <div id="bonusScreen" class="screen">
+    <div class="screen-header">
+      <div>
+        <h2 style="margin:0;">🎭 Бонус: Мульт-караоке (стр. 66) и Конструктор сказки (стр. 67)</h2>
+        <span style="color:#415a77; font-size:0.9rem;">Спой песню «Come to my playroom!» и создай сцену из любимой сказки!</span>
+      </div>
+      <button class="btn btn-home" onclick="goHome()">🏠 К роликам</button>
+    </div>
+
+    <h3>1. 🎬 Анимированный видео-клип песни «Come to my playroom!» (Упр. 2, стр. 66):</h3>
+    <div class="theater-stage">
+      <div id="songActor" style="font-size:4.5rem;">🧸🐴🫖</div>
+      <div id="songSubtitle" style="font-size:1.25rem; font-weight:700; margin:12px 0; line-height:1.6;">
+        Come to my playroom, Play with my toys.<br>
+        Come in and play On my rocking horse!<br>
+        This is a tea set, Ready for tea.<br>
+        Come in and play With Baby and me!
+      </div>
+      <button class="btn btn-gift" onclick="playAnimatedSong()">▶️ Запустить видео-клип с озвучкой</button>
+    </div>
+
+    <h3 style="margin-top:22px;">2. 📚 Конструктор сцены из сказки (Упр. 6, стр. 67):</h3>
+    <p style="font-size:0.92rem; color:#415a77;">Выбери сказку, чтобы собрать карточку-рассказ для одноклассников:</p>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+      <button class="btn btn-music" onclick="selectStory(0)">🐭 Town Mouse & Country Mouse</button>
+      <button class="btn btn-cheat" onclick="selectStory(1)">🧺 Little Red Riding Hood</button>
+      <button class="btn btn-gift" onclick="selectStory(2)">🐻 Goldilocks and the Three Bears</button>
+      <button class="btn btn-cert" onclick="selectStory(3)">👑 Sleeping Beauty</button>
+    </div>
+    <div id="storyCard" style="background:#e0fbfc; border:3px solid #00a896; border-radius:18px; padding:18px;"></div>
+  </div>
+</div>
+
+<!-- CHEAT SHEET MODAL -->
+<div class="modal-overlay" id="cheatModal">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeModal('cheatModal')">✕</button>
+    <h2 style="margin-top:0; color:#0077b6;">📖 Шпаргалка на русском (стр. 66–67)</h2>
+
+    <h3>1. Указательные местоимения: Что это? (Упр. 1, стр. 66)</h3>
+    <table class="cheat-table">
+      <tr><th>Вопрос</th><th>Ответ</th><th>Когда используем</th></tr>
+      <tr><td><b>What’s this?</b><br>(Что это?)</td><td><b>It’s a</b> radio.<br>(Это радио.)</td><td>1 предмет рядом (близко)</td></tr>
+      <tr><td><b>What’s that?</b><br>(Что то?)</td><td><b>It’s a</b> lamp.<br>(То лампа.)</td><td>1 предмет далеко</td></tr>
+      <tr><td><b>What are these?</b><br>(Что это?)</td><td><b>They’re</b> toys.<br>(Это игрушки.)</td><td>Много предметов рядом</td></tr>
+      <tr><td><b>What are those?</b><br>(Что то?)</td><td><b>They’re</b> computers.<br>(То компьютеры.)</td><td>Много предметов далеко</td></tr>
+    </table>
+
+    <h3>2. Фраза «Я бы хотел поиграть...» (Упр. 3, стр. 66)</h3>
+    <p><b>I’d like to play with my doll. It’s beautiful!</b> — Я бы хотел(а) поиграть со своей куклой. Она красивая!<br>
+    <b>playroom</b> [плэ́йрум] — игровая комната • <b>toys</b> [тойз] — игрушки • <b>ready for tea</b> — готово к чаепитию.</p>
+
+    <h3>3. Сказки из раздела Fun at school! (Упр. 4–5, стр. 67)</h3>
+    <table class="cheat-table">
+      <tr><th>Английское название</th><th>Перевод</th><th>Звук</th></tr>
+      <tr><td><b>The Town Mouse and the Country Mouse</b></td><td>Городская мышь и деревенская мышь</td><td><button class="btn btn-speak" onclick="speakText('The Town Mouse and the Country Mouse')">🔊</button></td></tr>
+      <tr><td><b>Little Red Riding Hood</b></td><td>Красная Шапочка</td><td><button class="btn btn-speak" onclick="speakText('Little Red Riding Hood')">🔊</button></td></tr>
+      <tr><td><b>Goldilocks and the Three Bears</b></td><td>Златовласка и три медведя</td><td><button class="btn btn-speak" onclick="speakText('Goldilocks and the Three Bears')">🔊</button></td></tr>
+      <tr><td><b>Sleeping Beauty</b></td><td>Спящая красавица</td><td><button class="btn btn-speak" onclick="speakText('Sleeping Beauty')">🔊</button></td></tr>
+    </table>
+    <p>💡 <b>Диалог из упр. 5 (Красная Шапочка):</b><br>
+    <i>"Grandma, what big ears you’ve got!" — "That’s because I want to hear a lot!"</i><br>
+    («Бабушка, какие у тебя большие уши!» — «Это чтобы лучше слышать тебя!»)</p>
+  </div>
+</div>
+
+<!-- GIFT MODAL -->
+<div class="modal-overlay" id="giftModal">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeModal('giftModal')">✕</button>
+    <h2 style="margin-top:0; color:#ff6b35;">🎁 Сундук с подарками за звёзды</h2>
+    <p>Смотри интерактивные видеоролики, отвечай на вопросы и собирай звёзды!</p>
+    <div class="gifts-grid" id="giftsContainer"></div>
+  </div>
+</div>
+
+<!-- CERTIFICATE MODAL -->
+<div class="modal-overlay" id="certModal">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeModal('certModal')">✕</button>
+    <div id="certPrintArea">
+      <div class="certificate">
+        <div style="font-size:3rem;">🎬🏆🌟</div>
+        <h2>СЕРТИФИКАТ ЗНАТОКА</h2>
+        <p style="font-size:1.1rem;">Настоящим подтверждается, что</p>
+        <input type="text" id="studentName" class="cert-name-input" placeholder="Введи своё имя и фамилию" oninput="saveProgress()">
+        <p style="font-size:1.1rem;">успешно прошёл(а) 10 интерактивных видео-уроков по учебнику<br>
+        <strong>Spotlight 3 • Unit 8b & Fun at school! (стр. 66–67)</strong></p>
+        <div style="font-size:1.5rem; font-weight:900; color:#0077b6; margin:14px 0;">
+          Набрано звёзд: ⭐ <span id="certStars">0</span> из 300
+        </div>
+        <div id="certRank" style="font-size:1.15rem; font-weight:700; color:#00a896; margin-bottom:14px;"></div>
+        <p style="font-size:0.9rem; color:#415a77;">Дата: <span id="certDate"></span></p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn btn-cert" onclick="window.print()">🖨️ Распечатать / Сохранить PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== AUDIO & SPEECH ====================
+let audioCtx = null;
+let musicPlaying = false;
+let musicInterval = null;
+
+function initAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+
+function playTone(freq, duration = 0.2, type = 'sine', vol = 0.12) {
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+function playSuccessSound() {
+  playTone(587.33, 0.12, 'triangle', 0.18);
+  setTimeout(() => playTone(739.99, 0.12, 'triangle', 0.18), 110);
+  setTimeout(() => playTone(880.00, 0.25, 'triangle', 0.2), 220);
+}
+
+function playErrorSound() {
+  playTone(220, 0.2, 'sawtooth', 0.12);
+  setTimeout(() => playTone(180, 0.25, 'sawtooth', 0.12), 180);
+}
+
+function playFanfare() {
+  const notes = [523.25, 659.25, 783.99, 1046.50];
+  notes.forEach((n, i) => setTimeout(() => playTone(n, 0.28, 'triangle', 0.2), i * 140));
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('musicBtn');
+  if (musicPlaying) {
+    musicPlaying = false;
+    clearInterval(musicInterval);
+    btn.textContent = '🎵 Музыка: Выкл';
+    btn.classList.remove('playing');
+  } else {
+    initAudio();
+    musicPlaying = true;
+    btn.textContent = '🎶 Музыка: Вкл';
+    btn.classList.add('playing');
+    const melody = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 392.00, 440.00, 523.25, 659.25, 587.33];
+    let idx = 0;
+    musicInterval = setInterval(() => {
+      if (musicPlaying) {
+        playTone(melody[idx % melody.length], 0.35, 'sine', 0.055);
+        idx++;
+      }
+    }, 430);
+  }
+}
+
+function speakText(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+// ==================== 10 INTERACTIVE VIDEO CLIPS (300 STARS) ====================
+const VIDEOS = [
+  {
+    id: 0,
+    title: "1. Видео: What's this? / What's that?",
+    sub: "Упр. 1, стр. 66 • Один предмет (близко или далеко)",
+    icon: "📻",
+    type: "choice",
+    questions: [
+      { actor: "📻 👈", prompt: "What's this? (Радио рядом)", speak: "What's this? It's a radio.", options: ["It's a radio.", "They're radios.", "It's a computer.", "They're lamps."], answer: "It's a radio." },
+      { actor: "💡 👉", prompt: "What's that? (Лампа далеко)", speak: "What's that? It's a lamp.", options: ["They're lamps.", "It's a lamp.", "It's a chair.", "They're chairs."], answer: "It's a lamp." },
+      { actor: "🛏️ 👈", prompt: "Как спросить «Что это?» про 1 кровать рядом?", speak: "What's this?", options: ["What are these?", "What are those?", "What's this?", "Whose is it?"], answer: "What's this?" },
+      { actor: "📺 👉", prompt: "Как спросить «Что то?» про 1 телевизор далеко?", speak: "What's that?", options: ["What's that?", "What are those?", "What's this?", "What are these?"], answer: "What's that?" },
+      { actor: "🛋️ 👈", prompt: "— What's this? — ______ armchair.", speak: "It's an armchair.", options: ["They're", "It's an", "These are", "Those are"], answer: "It's an" }
+    ]
+  },
+  {
+    id: 1,
+    title: "2. Видео: What are these / those?",
+    sub: "Упр. 1, стр. 66 • Много предметов (множественное число)",
+    icon: "💻",
+    type: "choice",
+    questions: [
+      { actor: "💻💻 👉", prompt: "What are those? (Компьютеры далеко)", speak: "What are those? They're computers.", options: ["It's a computer.", "They're computers.", "It's computers.", "They're a computer."], answer: "They're computers." },
+      { actor: "🪑🪑 👈", prompt: "What are these? (Стулья рядом)", speak: "What are these? They're chairs.", options: ["They're chairs.", "It's a chair.", "They're chair.", "It's chairs."], answer: "They're chairs." },
+      { actor: "🧸🧸 👈", prompt: "Как спросить «Что это?» про много игрушек рядом?", speak: "What are these?", options: ["What's this?", "What are these?", "What's that?", "What are those?"], answer: "What are these?" },
+      { actor: "📚📚 👉", prompt: "Как спросить «Что то?» про много книг далеко?", speak: "What are those?", options: ["What's that?", "What are these?", "What are those?", "What's this?"], answer: "What are those?" },
+      { actor: "🫖🫖 👈", prompt: "— What are these? — ______ tea sets.", speak: "They're tea sets.", options: ["It's a", "They're", "This is", "That is"], answer: "They're" }
+    ]
+  },
+  {
+    id: 2,
+    title: "3. Видео-клип: Come to my playroom!",
+    sub: "Упр. 2, стр. 66 • Песенка об игровой комнате",
+    icon: "🎵",
+    type: "choice",
+    questions: [
+      { actor: "🧸🏠", prompt: "Come to my ______, Play with my toys.", speak: "Come to my playroom, Play with my toys.", options: ["bedroom", "playroom", "kitchen", "school"], answer: "playroom" },
+      { actor: "🐴🎶", prompt: "Come in and play On my ______!", speak: "Come in and play On my rocking horse!", options: ["rocking horse", "armchair", "computer", "desk"], answer: "rocking horse" },
+      { actor: "🫖☕", prompt: "This is a ______, Ready for tea.", speak: "This is a tea set, Ready for tea.", options: ["TV", "radio", "tea set", "lamp"], answer: "tea set" },
+      { actor: "👶🎈", prompt: "Come in and play With ______ and me!", speak: "Come in and play With Baby and me!", options: ["Daddy", "Mummy", "Baby", "Grandma"], answer: "Baby" },
+      { actor: "⚽🧸", prompt: "Что означает строка «Play with my toys»?", speak: "Play with my toys", options: ["Поиграй с моими игрушками", "Убери свои книги", "Посмотри телевизор", "Выпей чашку чая"], answer: "Поиграй с моими игрушками" }
+    ]
+  },
+  {
+    id: 3,
+    title: "4. Видео: Игрушки и желания",
+    sub: "Упр. 3, стр. 66 • I'd like to play with...",
+    icon: "🪆",
+    type: "choice",
+    questions: [
+      { actor: "🪆✨", prompt: "I'd like to play with my ______. It's beautiful!", speak: "I'd like to play with my doll. It's beautiful!", options: ["doll", "desk", "lamp", "chair"], answer: "doll" },
+      { actor: "🚂💨", prompt: "Как сказать «Я бы хотел поиграть с моим поездом»?", speak: "I'd like to play with my train.", options: ["I'd like to play with my train.", "This is a train.", "Whose train is it?", "I don't like trains."], answer: "I'd like to play with my train." },
+      { actor: "⚽🌟", prompt: "Выбери подходящее описание мяча: «It's ______!»", speak: "It's super!", options: ["super", "a apple", "they", "those"], answer: "super" },
+      { actor: "🧸💛", prompt: "I'd like to play with my teddy bear. ______ funny!", speak: "It's funny!", options: ["They're", "It's", "We're", "You're"], answer: "It's" },
+      { actor: "✈️🚀", prompt: "Как переводится «I'd like to play with...»?", speak: "I'd like to play with", options: ["Я бы хотел(а) поиграть с...", "Я не люблю играть с...", "Где моя игрушка?", "У меня нет игрушек"], answer: "Я бы хотел(а) поиграть с..." }
+    ]
+  },
+  {
+    id: 4,
+    title: "5. Видео-викторина: Угадай сказку!",
+    sub: "Fun at school! • Упр. 4, стр. 67",
+    icon: "📚",
+    type: "choice",
+    questions: [
+      { actor: "🐭🏙️🌾", prompt: "Сказка про двух мышек (городскую и деревенскую):", speak: "The Town Mouse and the Country Mouse", options: ["Sleeping Beauty", "The Town Mouse and the Country Mouse", "Little Red Riding Hood", "Goldilocks and the Three Bears"], answer: "The Town Mouse and the Country Mouse" },
+      { actor: "🧺🐺🌲", prompt: "Сказка про девочку в красной шапочке:", speak: "Little Red Riding Hood", options: ["Little Red Riding Hood", "Sleeping Beauty", "Goldilocks and the Three Bears", "Cinderella"], answer: "Little Red Riding Hood" },
+      { actor: "👧🥣🐻🐻🐻", prompt: "Сказка про Златовласку и трёх медведей:", speak: "Goldilocks and the Three Bears", options: ["Sleeping Beauty", "Little Red Riding Hood", "Goldilocks and the Three Bears", "The Town Mouse and the Country Mouse"], answer: "Goldilocks and the Three Bears" },
+      { actor: "👑💤🏰", prompt: "Сказка «Спящая красавица»:", speak: "Sleeping Beauty", options: ["Little Red Riding Hood", "Sleeping Beauty", "Goldilocks and the Three Bears", "Pinocchio"], answer: "Sleeping Beauty" },
+      { actor: "📖✨", prompt: "Как переводится название раздела «Tell me a story!»?", speak: "Tell me a story!", options: ["Расскажи мне сказку!", "Спой мне песню!", "Нарисуй картинку!", "Открой тетрадь!"], answer: "Расскажи мне сказку!" }
+    ]
+  },
+  {
+    id: 5,
+    title: "6. Видео-театр: Диалог из сказки",
+    sub: "Упр. 5, стр. 67 • Кто это говорит?",
+    icon: "🐺",
+    type: "choice",
+    questions: [
+      { actor: "👧🐺👂", prompt: "«Grandma, what big ears you've got!» — Из какой это сказки?", speak: "Grandma, what big ears you've got!", options: ["Little Red Riding Hood", "Sleeping Beauty", "Goldilocks and the Three Bears", "The Town Mouse and the Country Mouse"], answer: "Little Red Riding Hood" },
+      { actor: "🐺👂💬", prompt: "Что отвечает Волк в упр. 5? «That's because I want to ______ a lot!»", speak: "That's because I want to hear a lot!", options: ["eat", "hear", "see", "sleep"], answer: "hear" },
+      { actor: "👵👀", prompt: "Как переводится «what big ears you've got!»?", speak: "what big ears you've got!", options: ["какие у тебя большие уши!", "какие у тебя красивые глаза!", "какой у тебя большой дом!", "какая у тебя вкусная еда!"], answer: "какие у тебя большие уши!" },
+      { actor: "🐻🥣", prompt: "В какой сказке девочка пробует кашу из трёх мисок?", speak: "Goldilocks and the Three Bears", options: ["Goldilocks and the Three Bears", "Sleeping Beauty", "Little Red Riding Hood", "The Town Mouse and the Country Mouse"], answer: "Goldilocks and the Three Bears" },
+      { actor: "🐭🧀", prompt: "В какой сказке мыши едят сыр, молоко и пироги?", speak: "The Town Mouse and the Country Mouse", options: ["The Town Mouse and the Country Mouse", "Sleeping Beauty", "Little Red Riding Hood", "Goldilocks and the Three Bears"], answer: "The Town Mouse and the Country Mouse" }
+    ]
+  },
+  {
+    id: 6,
+    title: "7. Видео-детектив: Близко или далеко?",
+    sub: "Закрепление this / that / these / those",
+    icon: "🔭",
+    type: "choice",
+    questions: [
+      { actor: "👈 1️⃣", prompt: "1 предмет БЛИЗКО — какое слово выберешь?", speak: "this", options: ["this", "that", "these", "those"], answer: "this" },
+      { actor: "👉 1️⃣", prompt: "1 предмет ДАЛЕКО — какое слово выберешь?", speak: "that", options: ["this", "that", "these", "those"], answer: "that" },
+      { actor: "👈 🔢", prompt: "МНОГО предметов БЛИЗКО — какое слово выберешь?", speak: "these", options: ["this", "that", "these", "those"], answer: "these" },
+      { actor: "👉 🔢", prompt: "МНОГО предметов ДАЛЕКО — какое слово выберешь?", speak: "those", options: ["this", "that", "these", "those"], answer: "those" },
+      { actor: "❓🔢", prompt: "Выбери правильный вопрос: «What ______ these?»", speak: "What are these?", options: ["is", "are", "am", "it"], answer: "are" }
+    ]
+  },
+  {
+    id: 7,
+    title: "8. Видео-конструктор субтитров",
+    sub: "Собери фразу из видеоролика по порядку",
+    icon: "🧩",
+    type: "builder",
+    questions: [
+      { actor: "🧸", prompt: "Собери: «Приходи в мою игровую комнату.»", speak: "Come to my playroom.", words: ["Come", "to", "my", "playroom."], answer: "Come to my playroom." },
+      { actor: "💻", prompt: "Собери: «Что то такое? То компьютеры.»", speak: "What are those? They're computers.", words: ["What", "are", "those?", "They're", "computers."], answer: "What are those? They're computers." },
+      { actor: "🪆", prompt: "Собери: «Я бы хотел поиграть с моей куклой.»", speak: "I'd like to play with my doll.", words: ["I'd", "like", "to", "play", "with", "my", "doll."], answer: "I'd like to play with my doll." },
+      { actor: "📖", prompt: "Собери: «Расскажи мне сказку!»", speak: "Tell me a story!", words: ["Tell", "me", "a", "story!"], answer: "Tell me a story!" },
+      { actor: "🫖", prompt: "Собери: «Это чайный сервиз.»", speak: "This is a tea set.", words: ["This", "is", "a", "tea", "set."], answer: "This is a tea set." }
+    ]
+  },
+  {
+    id: 8,
+    title: "9. Аудио-видео диктант",
+    sub: "Послушай озвучку ролика и выбери правильный кадр",
+    icon: "🎧",
+    type: "listening",
+    questions: [
+      { speak: "What's that? It's a radio.", prompt: "Послушай озвучку и выбери правильный перевод:", options: ["Что то? То радио.", "Что это? Это телевизор.", "Что то? То компьютеры.", "Чьё это радио?"], answer: "Что то? То радио." },
+      { speak: "What are these? They're toys.", prompt: "Послушай озвучку и выбери правильный перевод:", options: ["Что это? Это игрушки.", "Что то? То стулья.", "Это моя комната.", "Я люблю игрушки."], answer: "Что это? Это игрушки." },
+      { speak: "Goldilocks and the Three Bears", prompt: "Какую сказку назвал диктор?", options: ["🐻 Златовласка и три медведя", "👑 Спящая красавица", "🧺 Красная Шапочка", "🐭 Городская и деревенская мышь"], answer: "🐻 Златовласка и три медведя" },
+      { speak: "Ready for tea", prompt: "Что сказал диктор?", options: ["Готово к чаепитию", "Пора спать", "Пойдём в школу", "Красивая кукла"], answer: "Готово к чаепитию" },
+      { speak: "It's beautiful!", prompt: "Что сказал диктор про куклу?", options: ["Она красивая!", "Она смешная!", "Она большая!", "Она жёлтая!"], answer: "Она красивая!" }
+    ]
+  },
+  {
+    id: 9,
+    title: "10. Супер-премьера: Финал 8b",
+    sub: "Главный экзамен по страницам 66–67!",
+    icon: "🌟",
+    type: "choice",
+    questions: [
+      { actor: "💻💻", prompt: "— What are those? — ______", speak: "They're computers.", options: ["It's a computer.", "They're computers.", "Yes, it is.", "It's Roy's."], answer: "They're computers." },
+      { actor: "🐴", prompt: "Из песни (упр. 2): «Come in and play On my ______!»", speak: "rocking horse", options: ["rocking horse", "tea set", "playroom", "radio"], answer: "rocking horse" },
+      { actor: "🐺", prompt: "Продолжи фразу Волка: «That's because I want to ______ a lot!»", speak: "hear", options: ["hear", "play", "draw", "sing"], answer: "hear" },
+      { actor: "👑", prompt: "Как переводится «Sleeping Beauty»?", speak: "Sleeping Beauty", options: ["Спящая красавица", "Красная Шапочка", "Златовласка", "Золушка"], answer: "Спящая красавица" },
+      { actor: "🏆", prompt: "Переведи: «I'd like to play with my ball.»", speak: "I'd like to play with my ball.", options: ["Я бы хотел(а) поиграть с моим мячом.", "Это мой красивый мяч.", "Где мой мяч?", "У меня два мяча."], answer: "Я бы хотел(а) поиграть с моим мячом." }
+    ]
+  }
+];
+
+// ==================== STATE & STORAGE ====================
+let state = {
+  scores: Array(10).fill(0),
+  name: ""
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem('spotlight3_u8b_videos_ocean'));
+  if (saved && Array.isArray(saved.scores)) state = saved;
+} catch (e) {}
+
+function saveProgress() {
+  const nameEl = document.getElementById('studentName');
+  if (nameEl) state.name = nameEl.value;
+  localStorage.setItem('spotlight3_u8b_videos_ocean', JSON.stringify(state));
+  updateHeader();
+}
+
+function getTotalStars() {
+  return state.scores.reduce((a, b) => a + b, 0);
+}
+
+function updateHeader() {
+  const total = getTotalStars();
+  document.getElementById('totalStars').textContent = total;
+  document.getElementById('progressBar').style.width = `${(total / 300) * 100}%`;
+  renderMenu();
+}
+
+// ==================== MENU RENDER ====================
+function renderMenu() {
+  const grid = document.getElementById('menuScreen');
+  grid.innerHTML = '';
+  VIDEOS.forEach((v, idx) => {
+    const sc = state.scores[idx];
+    const done = sc >= 30;
+    const card = document.createElement('div');
+    card.className = `game-card ${done ? 'completed' : ''}`;
+    card.onclick = () => startGame(idx);
+    card.innerHTML = `
+      <div>
+        <span class="game-num">${done ? '✅ Просмотрено' : 'Видеоролик ' + (idx + 1) + ' из 10'}</span>
+        <div class="game-icon">${v.icon}</div>
+        <h3>${v.title}</h3>
+        <p>${v.sub}</p>
+      </div>
+      <div class="game-stars">
+        <span>⭐ ${sc} / 30 звёзд</span>
+        <span>Смотреть ▶</span>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ==================== INTERACTIVE VIDEO ENGINE ====================
+let currentGame = null;
+let qIndex = 0;
+let sessionStars = 0;
+let builtWords = [];
+
+function startGame(idx) {
+  currentGame = VIDEOS[idx];
+  qIndex = 0;
+  sessionStars = 0;
+  document.getElementById('menuScreen').style.display = 'none';
+  document.getElementById('bonusScreen').classList.remove('active');
+  document.getElementById('gameScreen').classList.add('active');
+  document.getElementById('activeGameTitle').textContent = currentGame.title;
+  document.getElementById('activeGameSub').textContent = currentGame.sub;
+  renderQuestion();
+}
+
+function goHome() {
+  document.getElementById('gameScreen').classList.remove('active');
+  document.getElementById('bonusScreen').classList.remove('active');
+  document.getElementById('menuScreen').style.display = 'grid';
+  updateHeader();
+}
+
+function renderQuestion() {
+  const q = currentGame.questions[qIndex];
+  document.getElementById('qStep').textContent = qIndex + 1;
+  document.getElementById('qTotal').textContent = currentGame.questions.length;
+  document.getElementById('feedbackMsg').textContent = '';
+
+  const body = document.getElementById('gameBody');
+
+  if (currentGame.type === 'choice' || currentGame.type === 'listening') {
+    const isListen = currentGame.type === 'listening';
+    if (isListen) setTimeout(() => speakText(q.speak), 250);
+
+    body.innerHTML = `
+      <div class="video-stage">
+        <span class="video-badge">● VIDEO SCENE</span>
+        ${isListen
+          ? `<div class="anim-actor">🎧🔊</div><br><button class="btn btn-gift" onclick="speakText('${q.speak.replace(/'/g, "\'")}')">🔊 Воспроизвести звук сцены</button>`
+          : `<div class="anim-actor">${q.actor}</div>`
+        }
+        <br>
+        <div class="subtitle-bar">${q.prompt}</div>
+        ${!isListen && q.speak ? `<div style="margin-top:10px;"><button class="btn btn-speak" onclick="speakText('${q.speak.replace(/'/g, "\'")}')">🔊 Озвучка субтитров</button></div>` : ''}
+      </div>
+      <div class="options-grid">
+        ${q.options.map(opt => `<button class="option-btn" onclick="checkChoice(this, '${opt.replace(/'/g, "\'")}')">${opt}</button>`).join('')}
+      </div>
+    `;
+  } else if (currentGame.type === 'builder') {
+    builtWords = [];
+    const shuffled = [...q.words].sort(() => Math.random() - 0.5);
+    body.innerHTML = `
+      <div class="video-stage">
+        <span class="video-badge">● SUBTITLE MAKER</span>
+        <div class="anim-actor">${q.actor}</div><br>
+        <div class="subtitle-bar">${q.prompt}</div>
+        <div style="margin-top:10px;"><button class="btn btn-speak" onclick="speakText('${q.speak.replace(/'/g, "\'")}')">🔊 Подсказка диктора</button></div>
+      </div>
+      <div class="answer-zone" id="answerZone"></div>
+      <div class="word-bank" id="wordBank">
+        ${shuffled.map((w, i) => `<span class="chip" id="chip_${i}" onclick="pickWord(${i}, '${w.replace(/'/g, "\'")}')">${w}</span>`).join('')}
+      </div>
+      <div style="text-align:center; margin-top:14px; display:flex; gap:10px; justify-content:center;">
+        <button class="btn btn-home" onclick="renderQuestion()">🔄 Сбросить</button>
+        <button class="btn btn-music" onclick="checkBuilder()">✅ Проверить субтитры</button>
+      </div>
+    `;
+  }
+}
+
+function checkChoice(btn, chosen) {
+  const q = currentGame.questions[qIndex];
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  if (chosen === q.answer) {
+    btn.classList.add('correct');
+    sessionStars += 6;
+    playSuccessSound();
+    speakText(q.speak || q.answer);
+    document.getElementById('feedbackMsg').innerHTML = `<span style="color:#00a896;">🎉 Браво! +6 ⭐</span>`;
+  } else {
+    btn.classList.add('wrong');
+    allBtns.forEach(b => { if (b.textContent === q.answer) b.classList.add('correct'); });
+    playErrorSound();
+    document.getElementById('feedbackMsg').innerHTML = `<span style="color:#ff6b35;">❌ Правильный ответ: ${q.answer}</span>`;
+  }
+
+  setTimeout(nextQuestion, 1500);
+}
+
+function pickWord(idx, word) {
+  const chip = document.getElementById(`chip_${idx}`);
+  chip.classList.add('used');
+  builtWords.push(word);
+  const zone = document.getElementById('answerZone');
+  const span = document.createElement('span');
+  span.className = 'chip';
+  span.textContent = word;
+  zone.appendChild(span);
+}
+
+function checkBuilder() {
+  const q = currentGame.questions[qIndex];
+  const result = builtWords.join(' ');
+  if (result === q.answer) {
+    sessionStars += 6;
+    playSuccessSound();
+    speakText(q.answer);
+    document.getElementById('feedbackMsg').innerHTML = `<span style="color:#00a896;">🎉 Субтитры собраны верно! +6 ⭐</span>`;
+    setTimeout(nextQuestion, 1500);
+  } else {
+    playErrorSound();
+    document.getElementById('feedbackMsg').innerHTML = `<span style="color:#ff6b35;">❌ Попробуй снова! Правильно: ${q.answer}</span>`;
+    setTimeout(nextQuestion, 1800);
+  }
+}
+
+function nextQuestion() {
+  qIndex++;
+  if (qIndex < currentGame.questions.length) {
+    renderQuestion();
+  } else {
+    finishGame();
+  }
+}
+
+function finishGame() {
+  if (sessionStars > state.scores[currentGame.id]) {
+    state.scores[currentGame.id] = sessionStars;
+    saveProgress();
+  }
+  playFanfare();
+  document.getElementById('gameBody').innerHTML = `
+    <div class="video-stage">
+      <div class="anim-actor">🎬🏆⭐</div>
+      <h2>Видеоролик пройден!</h2>
+      <p style="font-size:1.3rem; font-weight:800; color:#ffd166;">Ты заработал(а): ⭐ ${sessionStars} из 30 звёзд!</p>
+      <p>Всего звёзд в копилке: <b>${getTotalStars()} / 300</b></p>
+      <div style="display:flex; gap:12px; justify-content:center; margin-top:18px; flex-wrap:wrap;">
+        <button class="btn btn-gift" onclick="startGame(${currentGame.id})">🔄 Пересмотреть ролик</button>
+        <button class="btn btn-cert" onclick="goHome()">🏠 К списку видеороликов</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('feedbackMsg').textContent = '';
+}
+
+// ==================== BONUS: ANIMATED SONG & STORY CREATOR ====================
+const STORIES = [
+  {
+    emoji: "🐭🏙️🌾🧀",
+    title: "The Town Mouse and the Country Mouse",
+    text: "Look! This is my favourite story: The Town Mouse and the Country Mouse. Here are two mice. They are eating cheese and cake!",
+    ru: "Посмотри! Это моя любимая сказка: «Городская мышь и деревенская мышь». Вот две мышки. Они едят сыр и пирог!"
+  },
+  {
+    emoji: "🧺👧🐺🌲👵",
+    title: "Little Red Riding Hood",
+    text: "Look! This is my favourite story: Little Red Riding Hood. Here is a girl and a big bad wolf. 'Grandma, what big ears you've got!'",
+    ru: "Посмотри! Это моя любимая сказка: «Красная Шапочка». Вот девочка и большой серый волк. «Бабушка, какие у тебя большие уши!»"
+  },
+  {
+    emoji: "👧🥣🐻🐻🐻",
+    title: "Goldilocks and the Three Bears",
+    text: "Look! This is my favourite story: Goldilocks and the Three Bears. Here is Goldilocks in the bears' house. Look at the three beds and chairs!",
+    ru: "Посмотри! Это моя любимая сказка: «Златовласка и три медведя». Вот Златовласка в домике медведей. Посмотри на три кровати и стула!"
+  },
+  {
+    emoji: "👑💤🏰🌹✨",
+    title: "Sleeping Beauty",
+    text: "Look! This is my favourite story: Sleeping Beauty. Here is a beautiful princess in a big castle. She is sleeping!",
+    ru: "Посмотри! Это моя любимая сказка: «Спящая красавица». Вот прекрасная принцесса в большом замке. Она спит!"
+  }
+];
+
+function openBonus() {
+  document.getElementById('menuScreen').style.display = 'none';
+  document.getElementById('gameScreen').classList.remove('active');
+  document.getElementById('bonusScreen').classList.add('active');
+  selectStory(1);
+}
+
+function playAnimatedSong() {
+  const frames = [
+    { emoji: "🧸🏠🎈", line: "Come to my playroom, Play with my toys." },
+    { emoji: "🐴🎶🤠", line: "Come in and play On my rocking horse!" },
+    { emoji: "🫖☕🍰", line: "This is a tea set, Ready for tea." },
+    { emoji: "👶👧💖", line: "Come in and play With Baby and me!" }
+  ];
+  frames.forEach((f, idx) => {
+    setTimeout(() => {
+      document.getElementById('songActor').textContent = f.emoji;
+      document.getElementById('songSubtitle').innerHTML = `<span style="color:#ffd166; font-size:1.4rem;">${f.line}</span>`;
+      speakText(f.line);
+    }, idx * 2700);
+  });
+}
+
+function selectStory(idx) {
+  const s = STORIES[idx];
+  document.getElementById('storyCard').innerHTML = `
+    <div style="font-size:3rem; text-align:center;">${s.emoji}</div>
+    <h4 style="margin:8px 0; text-align:center; color:#0077b6; font-size:1.25rem;">${s.title}</h4>
+    <p style="font-size:1.05rem; font-weight:700; color:#1b263b;">${s.text}</p>
+    <p style="font-size:0.92rem; color:#415a77;"><i>Перевод для упр. 6 (стр. 67): ${s.ru}</i></p>
+    <button class="btn btn-speak" onclick="speakText('${s.text.replace(/'/g, "\'")}')">🔊 Прослушать рассказ для класса</button>
+  `;
+}
+
+// ==================== GIFTS & CERTIFICATE ====================
+function openModal(id) {
+  if (id === 'giftModal') renderGifts();
+  document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function renderGifts() {
+  const total = getTotalStars();
+  const gifts = [
+    { req: 100, icon: "🧸", title: "Бронзовый приз зрителя", desc: "Волшебный набор игрушек из игровой комнаты и стикер «Супер!»" },
+    { req: 200, icon: "📖", title: "Серебряная книга сказок", desc: "Волшебная книга сказок «Tell me a story!» и медаль «Знаток!»" },
+    { req: 300, icon: "🎬👑", title: "Золотой Оскар Spotlight", desc: "Золотая статуэтка режиссёра и корона Знатока английского языка!" }
+  ];
+  document.getElementById('giftsContainer').innerHTML = gifts.map(g => {
+    const unlocked = total >= g.req;
+    return `
+      <div class="gift-item ${unlocked ? '' : 'locked'}">
+        <div style="font-size:3rem;">${unlocked ? g.icon : '🔒'}</div>
+        <h4 style="margin:8px 0;">${g.title}</h4>
+        <p style="font-size:0.9rem; color:#415a77;">${unlocked ? g.desc : `Нужно набрать ⭐ ${g.req} звёзд`}</p>
+        <div style="font-weight:800; color:${unlocked ? '#00a896' : '#ff6b35'}; margin-top:8px;">
+          ${unlocked ? '✅ Подарок открыт!' : `Осталось: ${g.req - total} ⭐`}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function openCert() {
+  const total = getTotalStars();
+  document.getElementById('studentName').value = state.name || "";
+  document.getElementById('certStars').textContent = total;
+  document.getElementById('certDate').textContent = new Date().toLocaleDateString('ru-RU');
+
+  let rank = "Юный кинозритель 🌟";
+  if (total >= 300) rank = "АБСОЛЮТНЫЙ ЧЕМПИОН И ЗНАТОК СКАЗОК! 👑🏆";
+  else if (total >= 200) rank = "Мастер английских историй 🎖️";
+  else if (total >= 100) rank = "Уверенный знаток Unit 8b ⭐";
+
+  document.getElementById('certRank').textContent = rank;
+  openModal('certModal');
+}
+
+// Init
+updateHeader();
+</script>
+</body>
+</html>
